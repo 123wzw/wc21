@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'PingFang SC', 'Microsoft YaHei', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #060912;
+  color: #cbd5e1;
+}
+
+body {
+  background-color: #060912;
+  background-image:
+    radial-gradient(circle at 15% -10%, rgba(0, 212, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 110% 10%, rgba(124, 58, 237, 0.2), transparent 50%),
+    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.45), rgba(124, 58, 237, 0.45));
+  border-radius: 999px;
+  border: 2px solid rgba(6, 9, 18, 0.6);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.7), rgba(124, 58, 237, 0.7));
+}
+
+@layer components {
+  .glass-card {
+    @apply relative rounded-2xl border border-white/10 bg-white/[0.035] backdrop-blur-xl shadow-card;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.35), rgba(124, 58, 237, 0.25) 50%, transparent 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white
+      transition-all duration-200 ease-out
+      disabled:cursor-not-allowed disabled:opacity-50;
+    background-image: linear-gradient(135deg, #00D4FF 0%, #7C3AED 100%);
+    box-shadow: 0 10px 30px -10px rgba(0, 212, 255, 0.55), 0 10px 30px -10px rgba(124, 58, 237, 0.45);
+  }
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 36px -10px rgba(0, 212, 255, 0.6), 0 14px 36px -10px rgba(124, 58, 237, 0.55);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04]
+      px-4 py-2 text-sm text-ink-100 transition hover:bg-white/[0.08] hover:text-white;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs;
+  }
+
+  .input-base {
+    @apply w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm text-white
+      placeholder:text-ink-300 outline-none transition focus:border-accent/60 focus:bg-white/[0.06]
+      focus:shadow-[0_0_0_3px_rgba(0,212,255,0.15)];
+  }
+
+  .heading-gradient {
+    background: linear-gradient(135deg, #ffffff 20%, #00D4FF 55%, #7C3AED 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .progress-track {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .progress-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    background-image: linear-gradient(90deg, #00D4FF, #7C3AED, #EF4444);
+    background-size: 200% 100%;
+    animation: shimmer 2.4s linear infinite;
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.5);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .terminal {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    background-color: #05080f;
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+  }
+
+  .dot-led {
+    @apply inline-block h-2.5 w-2.5 rounded-full;
+    box-shadow: 0 0 10px currentColor, 0 0 22px currentColor;
+  }
+}
+
+::selection {
+  background: rgba(0, 212, 255, 0.35);
+  color: #fff;
+}
